@@ -1,6 +1,6 @@
 # Coordination policy evaluation
 
-Protocol: `coordination-cascades-v1`, prepared November 5, 2026, before the sprint.
+Protocol: `coordination-cascades-v1`.
 All reported effects are simulated. SDK group-control browser checks are separate
 engineering evidence. Nothing here establishes adversarial containment or real
 payment safety.
@@ -100,5 +100,3 @@ to backpressure. Read the raw observations as well as aggregate charts.
 
 Studio `/experiments` supports Comparison, Trials and Protocol tabs, CSV and raw
 journal downloads. Research runs are separate from ordinary workflow listings.
-For the preparation report and engineering checks, see
-[Phase 6 delivery](../docs/PHASE6_DELIVERY.md).

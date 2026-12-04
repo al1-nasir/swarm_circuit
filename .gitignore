@@ -32,3 +32,35 @@ output/submission/report/*.blg
 output/submission/report/*.log
 output/submission/report/*.out
 output/submission/report/main.pdf
+
+# ---------------------------------------------------------------------------
+# Internal working material: kept locally, not part of the published project.
+# ---------------------------------------------------------------------------
+
+# Local tool/agent configuration
+.agents/
+.aws/
+.codex/
+graphify-out/
+
+# Planning specs, backlogs and design QA notes
+SwarmCircuit_*.docx
+SwarmCircuit_*.csv
+design-qa.md
+
+# Delivery reports, reviews, decision logs and provenance notes
+docs/
+
+# Design review workspace; only the screenshots used by README.md are published
+design/*
+!design/refinement-2026-11-04/
+design/refinement-2026-11-04/*
+!design/refinement-2026-11-04/overview.png
+!design/refinement-2026-11-04/workflow.png
+!design/refinement-2026-11-04/incidents.png
+
+# Report/submission builds and their packaging scripts
+output/
+tmp/
+scripts/build_research_report.py
+scripts/package_research.py

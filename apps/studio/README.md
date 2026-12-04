@@ -60,9 +60,6 @@ second model review. Writer and reviewer use the same configured provider.
 Draft, feedback, repair and check artifacts remain available, including failed
 runs. Provider failure cannot silently become a successful offline output.
 
-The [live handoff guide](../../docs/LIVE_HANDOFFS_2026-11-08.md) covers the current
-flow, retained artifacts, API and source-check boundaries.
-
 The walkthrough is bounded. A server restart records interruption rather than
 pretending workers survived. Recorded results remain readable. It demonstrates
 permission-aware workflow behavior, not comparative AI safety or model savings.
@@ -118,16 +115,11 @@ STUDIO_URL=http://127.0.0.1:3300 SWARM_API_URL=http://127.0.0.1:18005 npm run te
 
 `studio-check` runs Prettier, strict TypeScript, **18 Node unit cases** and the
 production Next build. Integration checks exercise the live HTTP/WebSocket gateway
-separately. See [the workspace improvement report](../../docs/WORKSPACE_IMPROVEMENTS_2026-11-06.md)
-for backend validation, actual SDK walkthrough outcomes and browser evidence.
-The later [reviewer repair pass](../../docs/REVIEWER_PASS_2026-11-06.md) covers the
-single shared permission, direct resume controls and lost-response recovery.
+separately.
 
 This is a trusted single-user local workspace, not remote multi-user authentication
 or isolation from malicious hosts. `SWARM_OPERATOR_TOKEN` enables reviewed writes;
 `SWARM_STUDIO_READ_ONLY=true` disables them, including demo actions. Runtime
 control depends on cooperative hooks before supported work. The custom server is
 required for the socket relay; stock `next start`, static export and standalone
-deployment are not supported. The prior
-[Studio decision](../../docs/decisions/0005-studio.md) and
-[research amendment](../../docs/decisions/0006-research.md) retain historical context.
+deployment are not supported.
