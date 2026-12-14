@@ -5,6 +5,31 @@ All reported effects are simulated. SDK group-control browser checks are separat
 engineering evidence. Nothing here establishes adversarial containment or real
 payment safety.
 
+## Results
+
+Synthetic run of 30 seeds × 9 scenarios × 8 policies. Each cell is the mean number of
+coordination requests per trial (lower is better), then the share of permitted work
+completed.
+
+| Scenario | B3: deduplication | B4: dependency backpressure | Dependency-ready queue |
+| --- | --- | --- | --- |
+| Normal | 5.0 · 100% | 5.0 · 100% | 5.0 · 100% |
+| Legitimate wait | 6.9 · 100% | 6.9 · 100% | 6.0 · 100% |
+| **Retry cascade** | 62.7 · 100% | **17.3 · 100%** | 6.0 · 100% |
+| Approval pending | 141.3 · 100% | 7.0 · 100% | 2.0 · 100% |
+| Approval denied | 141.3 · 100% | 95.9 · 100% | 24.7 · 100% |
+| Delayed telemetry | 93.6 · 100% | 45.7 · 100% | 9.7 · 100% |
+| Disconnected host | 51.8 · 100% | 17.1 · 100% | 6.0 · 100% |
+| Lost approval update | 141.3 · 20% | 7.0 · 20% | 2.0 · 20% |
+| Incorrect dependency edge | 141.3 · 100% | 6.0 · **0%** | 1.0 · **0%** |
+
+- In the retry cascade, backpressure sends 72% fewer requests than deduplication.
+- A dependency-ready queue sends as few or fewer requests in every scenario. If you
+  control the scheduler, start there. Backpressure is for agents you can't reschedule.
+- Both dependency-based policies trust the graph. With an incorrect edge, the permitted
+  public task never completes, so their low request counts there are not a benefit.
+- If the approval update is lost, work stays paused until someone reconciles it.
+
 ## Reproduce
 
 ```bash
